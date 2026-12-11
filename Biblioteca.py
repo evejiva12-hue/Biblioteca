@@ -54,7 +54,16 @@ def registrarVenta(listaClientes):
         print("Cliente no encontrado, registrarlo en 'Registrar Ingreso' ")
         
 #Visualizar clientes 
-
+def verClientes(listaClientes):
+    if len(listaClientes) == 0: #len da la cantidad de elementos
+        print("Todavia no hay clientes registrados")
+        return
+    print("Clientes y descuentos")
+    for clientes in listaClientes:
+        print(
+            f"inf: {clientes["documento"]} {clientes["nombre"]}" 
+            f"descuento: {clientes["documento"]}%"
+        )
 
         
         
