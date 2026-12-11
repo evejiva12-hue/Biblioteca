@@ -31,7 +31,32 @@ def registrarIngreso(listaClientes):
     listaClientes.append(nuevoCliente)# mete el diccionario nuevo a la lista 
     print("Bienvenida {nombre}! se guardo un 10% de descuento")
     
+#venta registro
+def registrarVenta(listaClientes):
+    print("Registrar venta")
+    documento = input("Ingresa el documento del cliente: ").strip()
+    for clientes in listaClientes:
+        if clientes['documento'] == documento:
+            entrada = input("Ingresa el valor de la compra (sin puntos ni comas): ").strip()
+            if not entrada.isdigit():#isdigit valida el valor 
+                print("Error: Ingresa un valor sin puntos ni comas")
+                return
+            valorCompra = int(entrada)# casteo
+            porcentaje = clientes["descuento"]
+            ahorro = valorCompra * porcentaje /100
+            totalPagar = valorCompra - ahorro
+            
+            print("Cliente: {clientes['nombre']}")
+            print("Valor original: ${valorCompra}")
+            print("Descuento de bienvenida ({porcentaje}%): -{ahorro}")
+            print("Total a pagar: ${totalPagar}")
+            return
+        print("Cliente no encontrado, registrarlo en 'Registrar Ingreso' ")
+        
+#Visualizar clientes 
 
+
+        
         
 
             
